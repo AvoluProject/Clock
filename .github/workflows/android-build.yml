@@ -34,13 +34,19 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Extract project archive
         run: |
           unzip -q ForRealClock.zip -d .
           test -f ForRealClock/gradlew
           chmod +x ForRealClock/gradlew
+
+      - name: Align SDK and Kotlin toolchain
+        run: |
+          find ForRealClock -name '*.kts' -type f -exec sed -i 's/compileSdk = 37/compileSdk = 36/g; s/buildToolsVersion = "37.0.0"/buildToolsVersion = "36.0.0"/g; s/targetSdk = 37/targetSdk = 36/g' {} +
+          sed -i 's/kotlin = "2.4.10"/kotlin = "2.5.0"/' ForRealClock/gradle/libs.versions.toml
+          echo 'Applied CI compatibility alignment: Android API 36 + Kotlin 2.5.0.'
 
       - name: Build debug and release APKs
         working-directory: ForRealClock
