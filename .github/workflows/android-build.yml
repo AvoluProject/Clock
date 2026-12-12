@@ -34,7 +34,7 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          sdkmanager --channel=1 "platform-tools" "platforms;android-37" "build-tools;36.0.0"
+          sdkmanager --channel=3 "platform-tools" "platforms;android-37" "build-tools;36.0.0"
 
       - name: Extract project archive
         run: |
