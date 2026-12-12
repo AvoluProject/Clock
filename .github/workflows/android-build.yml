@@ -3,9 +3,6 @@ name: ForRealClock Android CI
 on:
   push:
     branches: [main]
-    paths:
-      - 'ForRealClock.zip'
-      - '.github/workflows/android-build.yml'
   workflow_dispatch:
 
 permissions:
