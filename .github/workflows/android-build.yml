@@ -45,7 +45,7 @@ jobs:
       - name: Align Android SDK and dependency versions
         run: |
           find ForRealClock -name '*.kts' -type f -exec sed -i 's/compileSdk = 37/compileSdk = 36/g; s/buildToolsVersion = "37.0.0"/buildToolsVersion = "36.0.0"/g; s/targetSdk = 37/targetSdk = 36/g' {} +
-          sed -i 's/compose = "1.12.0"/compose = "1.11.4"/; s/core = "1.19.0"/core = "1.17.0"/; s/kyantShapes = "1.2.1"/kyantShapes = "1.2.0"/' ForRealClock/gradle/libs.versions.toml
+          sed -i 's/compose = "1.12.0"/compose = "1.11.0"/; s/core = "1.19.0"/core = "1.17.0"/; s/kyantShapes = "1.2.1"/kyantShapes = "1.2.0"/' ForRealClock/gradle/libs.versions.toml
           sed -i '/id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"/d' ForRealClock/settings.gradle.kts
           echo 'Pinned dependencies to Android API 36-compatible releases; using preinstalled JDK 21.'
 
