@@ -1,0 +1,57 @@
+name: ForRealClock Android CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ForRealClock.zip'
+      - '.github/workflows/android-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clock-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+
+      - name: Extract project archive
+        run: |
+          unzip -q ForRealClock.zip -d .
+          test -f ForRealClock/gradlew
+          chmod +x ForRealClock/gradlew
+
+      - name: Build debug and release APKs
+        working-directory: ForRealClock
+        run: |
+          ./gradlew --no-daemon --stacktrace :clockApp:assembleDebug :clockApp:assembleRelease
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ForRealClock-Android-APKs
+          path: |
+            ForRealClock/clockApp/build/outputs/apk/debug/*.apk
+            ForRealClock/clockApp/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 30
